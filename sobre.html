@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-tema="escuro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Quem é o Otávio: basquete, eFootball, hackathon e fotos.">
+  <meta name="author" content="Otávio da Silva Poças">
+  <title>Sobre mim | Otávio da Silva Poças</title>
+  <link rel="shortcut icon" href="perfil.jpg" type="image/jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body onload="iniciarPagina()">
+  <header class="cabecalho">
+    <div class="container">
+      <a class="logo" href="index.html">Otávio<span>.</span></a>
+
+      <nav class="menu" aria-label="Menu principal">
+        <ul class="menu-lista" id="menu-lista">
+          <li><a class="menu-link" href="index.html">Início</a></li>
+          <li><a class="menu-link" href="sobre.html">Sobre mim</a></li>
+          <li><a class="menu-link" href="hobbies.html">Hobbies</a></li>
+          <li><a class="menu-link" href="contato.html">Contato</a></li>
+        </ul>
+      </nav>
+
+      <div class="acoes-cabecalho">
+        <button class="botao-icone" id="botao-tema" type="button" onclick="alternarTema()" aria-label="Alternar tema claro/escuro">🌙</button>
+        <button class="botao-icone botao-menu" id="botao-menu" type="button" onclick="alternarMenu()" aria-label="Abrir menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="secao" aria-labelledby="titulo-sobre">
+      <div class="container">
+        <h1 class="titulo-secao" id="titulo-sobre">Sobre mim</h1>
+        <p class="subtitulo-secao">Um pouco de quem eu sou e do que eu gosto.</p>
+
+        <div class="sobre-grade">
+          <article class="sobre-texto revelar">
+            <h2 class="cartao-titulo">Quem sou eu</h2>
+            <p>
+              Meu nome é <strong>Otávio da Silva Poças</strong>. Gosto de esporte, de jogo e de tecnologia,
+              e gosto ainda mais quando tem uma competição no meio.
+            </p>
+            <p>O que eu mais curto:</p>
+            <ul class="lista-foco">
+              <li><strong>Basquete:</strong> jogo pelo time do colégio.</li>
+              <li><strong>eFootball:</strong> já cheguei ao top 43 do ranking global.</li>
+              <li><strong>Tecnologia:</strong> fiquei em 2º lugar no Solveathon SESCAP-LDR 2026.</li>
+            </ul>
+            <p>
+              Este site também é uma conquista: fiz para aprender <strong>HTML</strong>, <strong>CSS</strong>
+              e <strong>JavaScript</strong> na prática.
+            </p>
+          </article>
+
+          <aside class="cartao revelar" aria-labelledby="titulo-efootball-numeros">
+            <h2 class="cartao-titulo" id="titulo-efootball-numeros">Minha 1ª divisão no eFootball</h2>
+            <div class="habilidade">
+              <div class="habilidade-topo"><span>Vitórias</span><span id="qtd-vitorias">60</span></div>
+              <div class="barra"><div class="barra-progresso" id="barra-vitorias"></div></div>
+            </div>
+            <div class="habilidade">
+              <div class="habilidade-topo"><span>Empates</span><span id="qtd-empates">6</span></div>
+              <div class="barra"><div class="barra-progresso barra-empate" id="barra-empates"></div></div>
+            </div>
+            <div class="habilidade">
+              <div class="habilidade-topo"><span>Derrotas</span><span id="qtd-derrotas">2</span></div>
+              <div class="barra"><div class="barra-progresso barra-derrota" id="barra-derrotas"></div></div>
+            </div>
+            <p class="cartao-texto">Aproveitamento: <strong id="efootball-aproveitamento">88%</strong></p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao" aria-labelledby="titulo-momentos">
+      <div class="container">
+        <h2 class="titulo-secao" id="titulo-momentos">Momentos marcantes</h2>
+        <p class="subtitulo-secao">Algumas histórias que eu gosto de contar.</p>
+
+        <ol class="linha-tempo">
+          <li class="linha-tempo-item revelar">
+            <time datetime="2026">2026</time>
+            <h3>🥈 2º lugar no Solveathon SESCAP-LDR</h3>
+            <p>Com a minha equipe, criamos um MVP para varejistas e ficamos em 2º entre 12 equipes.</p>
+          </li>
+          <li class="linha-tempo-item revelar">
+            <time datetime="2024">2024</time>
+            <h3>🎮 Top 43 global no eFootball</h3>
+            <p>Na 1ª divisão: 60 vitórias, 6 empates e só 2 derrotas.</p>
+          </li>
+          <li class="linha-tempo-item revelar">
+            <span class="momento-rotulo">eFootball League</span>
+            <h3>🏆 6 a 2 no então top 1</h3>
+            <p>Na qualificatória para o regional da eFootball League.</p>
+          </li>
+          <li class="linha-tempo-item revelar">
+            <span class="momento-rotulo">Basquete</span>
+            <h3>🏀 Lances livres contra o APVE Londrina</h3>
+            <p>Jogando pelo time do colégio. O vídeo está na <a href="#titulo-galeria">galeria</a>.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="secao" aria-labelledby="titulo-conquistas">
+      <div class="container">
+        <h2 class="titulo-secao" id="titulo-conquistas">Conquistas</h2>
+        <p class="subtitulo-secao">Tudo resumido numa tabela.</p>
+
+        <div class="tabela-container revelar">
+          <table class="tabela-conquistas">
+            <caption>Resumo das minhas conquistas</caption>
+            <colgroup>
+              <col class="coluna-area">
+              <col>
+              <col>
+            </colgroup>
+            <thead>
+              <tr>
+                <th scope="col">Área</th>
+                <th scope="col">Competição</th>
+                <th scope="col">Resultado</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>💡 Tecnologia</td>
+                <td>Solveathon SESCAP-LDR 2026</td>
+                <td>🥈 2º lugar entre 12 equipes</td>
+              </tr>
+              <tr>
+                <td rowspan="2">🎮 eFootball</td>
+                <td>Ranking global — 1ª divisão</td>
+                <td>Top 43 do mundo</td>
+              </tr>
+              <tr>
+                <td>Qualificatória do regional da eFootball League</td>
+                <td>Vitória por 6 a 2 sobre o então top 1</td>
+              </tr>
+              <tr>
+                <td>🏀 Basquete</td>
+                <td>Jogo pelo time do colégio</td>
+                <td>Lances livres contra o APVE Londrina</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <td colspan="3">Fotos e vídeo de cada conquista logo abaixo, na <a href="#titulo-galeria">galeria</a>.</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao" aria-labelledby="titulo-galeria">
+      <div class="container">
+        <h2 class="titulo-secao" id="titulo-galeria">Galeria</h2>
+        <p class="subtitulo-secao">Clique em uma foto para ampliar.</p>
+
+        <div class="galeria">
+          <div class="galeria-coluna">
+            <figure class="galeria-item revelar" onclick="abrirFoto(this, event)">
+              <img src="basquete.jpg" alt="Otávio conduzindo a bola em um jogo de basquete" loading="lazy">
+              <figcaption>Em quadra, jogando basquete pelo colégio</figcaption>
+            </figure>
+
+            <figure class="video-item revelar">
+              <video controls muted playsinline preload="metadata" poster="lance-livre.jpg">
+                <source src="cesta.mp4" type="video/mp4">
+                Seu navegador não suporta vídeos em HTML5.
+              </video>
+              <figcaption>🏀 Cobrando lances livres contra o APVE Londrina</figcaption>
+            </figure>
+
+            <figure class="video-item video-vertical revelar">
+              <video controls muted playsinline preload="metadata" poster="jogada.jpg">
+                <source src="jogada.mp4" type="video/mp4">
+                Seu navegador não suporta vídeos em HTML5.
+              </video>
+              <figcaption>🏀 Mais uma cesta em quadra</figcaption>
+            </figure>
+          </div>
+
+          <div class="galeria-coluna">
+            <figure class="galeria-item galeria-destaque revelar" onclick="abrirFoto(this, event)">
+              <img src="evento.jpg" alt="Otávio com a equipe no Solveathon SESCAP-LDR 2026" loading="lazy">
+              <figcaption>
+                <span class="etiqueta">Hackathon</span>
+                <strong class="galeria-titulo">🥈 2º lugar no Solveathon SESCAP-LDR 2026</strong>
+                <span class="galeria-texto">
+                  O desafio: ajudar varejistas a lidar com a confusão de <strong>preço e margem</strong> causada pela
+                  transição do <strong>IBS/CBS</strong>, sem cair no genérico "converse com seu contador".
+                </span>
+                <span class="galeria-texto">
+                  Entrevistamos <strong>5 empresários</strong>, derrubamos várias hipóteses nossas e entregamos um
+                  <strong>MVP funcionando</strong>, validado com os números reais dessas empresas.
+                  Entre <strong>12 equipes</strong>, ficamos em <strong>2º lugar</strong> (prêmio de R$ 1.000),
+                  no evento do SESCAP-LDR com o Sebrae/PR.
+                </span>
+                <span class="galeria-citacao">
+                  <q>Produto bom não nasce de brainstorm fechado numa sala, nasce de ouvir quem vai usar de verdade.</q>
+                  <cite>— meu post no LinkedIn</cite>
+                </span>
+                <span class="galeria-equipe">
+                  Equipe:
+                  <a href="https://www.linkedin.com/in/guilherme-murakami-alima-35297223b/" target="_blank" rel="noopener noreferrer">Guilherme Murakami Alima</a>,
+                  <a href="https://www.linkedin.com/in/pedro-soares-ruffo-750309319/" target="_blank" rel="noopener noreferrer">Pedro Soares Ruffo</a>,
+                  <a href="https://www.linkedin.com/in/gustavo-machado-3a61723b0/" target="_blank" rel="noopener noreferrer">Gustavo Machado</a> e
+                  <a href="https://www.linkedin.com/in/rafael-visconcini-0701793b0/" target="_blank" rel="noopener noreferrer">Rafael Visconcini</a>.
+                </span>
+                <a class="botao botao-secundario galeria-link" href="https://www.linkedin.com/feed/update/urn:li:activity:7499221422637150209/" target="_blank" rel="noopener noreferrer">Ver post no LinkedIn →</a>
+              </figcaption>
+            </figure>
+
+            <figure class="galeria-item galeria-destaque revelar" onclick="abrirFoto(this, event)">
+              <img src="efootball.jpg" alt="Tela do eFootball mostrando a posição 43 no ranking da 1ª divisão" loading="lazy">
+              <figcaption>
+                <span class="etiqueta">eFootball</span>
+                <strong class="galeria-titulo">Top 43 global — 1ª divisão</strong>
+                <span class="galeria-texto">60 vitórias, 6 empates e só 2 derrotas.</span>
+                <span class="galeria-texto">🏆 Na qualificatória para o regional da <strong>eFootball League</strong>, venci o então <strong>top 1</strong> por <strong>6 a 2</strong>.</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <dialog class="visualizador" id="visualizador" onclick="fecharAoClicarFora(event)">
+      <button class="botao-icone visualizador-fechar" id="visualizador-fechar" type="button" onclick="fecharFoto()" aria-label="Fechar foto">✕</button>
+      <img id="visualizador-imagem" alt="">
+      <p id="visualizador-legenda"></p>
+    </dialog>
+  </main>
+
+  <footer class="rodape">
+    <div class="container">
+      <div class="rodape-conteudo">
+        <a class="logo" href="index.html">Otávio<span>.</span></a>
+
+        <nav class="rodape-navegacao" aria-label="Menu do rodapé">
+          <ul>
+            <li><a href="index.html">Início</a></li>
+            <li><a href="sobre.html">Sobre mim</a></li>
+            <li><a href="hobbies.html">Hobbies</a></li>
+            <li><a href="contato.html">Contato</a></li>
+          </ul>
+        </nav>
+
+        <ul class="redes-sociais">
+          <li><a class="rede-link" href="https://www.linkedin.com/in/ot%C3%A1vio-po%C3%A7as-8a777a367/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a></li>
+          <li><a class="rede-link" href="https://github.com/otaviopocas-stack" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.6.2 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg></a></li>
+          <li><a class="rede-link" href="mailto:otavio.pocas@edu.unifil.br" aria-label="Gmail" title="Gmail"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.2-8 5-8-5V6l8 5 8-5v2.2z"/></svg></a></li>
+        </ul>
+      </div>
+
+      <hr class="rodape-linha">
+
+      <p class="rodape-direitos">
+        &copy; <span id="ano-atual"></span> Otávio da Silva Poças. Feito com HTML, CSS e JavaScript.
+      </p>
+    </div>
+  </footer>
+
+  <button class="botao-topo" id="botao-topo" type="button" onclick="voltarAoTopo()" aria-label="Voltar ao topo">↑</button>
+
+  <script src="script.js"></script>
+</body>
+</html>

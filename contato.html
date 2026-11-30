@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-tema="escuro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Deixe um recado para o Otávio.">
+  <meta name="author" content="Otávio da Silva Poças">
+  <title>Contato | Otávio da Silva Poças</title>
+  <link rel="shortcut icon" href="perfil.jpg" type="image/jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body onload="iniciarPagina()">
+  <header class="cabecalho">
+    <div class="container">
+      <a class="logo" href="index.html">Otávio<span>.</span></a>
+
+      <nav class="menu" aria-label="Menu principal">
+        <ul class="menu-lista" id="menu-lista">
+          <li><a class="menu-link" href="index.html">Início</a></li>
+          <li><a class="menu-link" href="sobre.html">Sobre mim</a></li>
+          <li><a class="menu-link" href="hobbies.html">Hobbies</a></li>
+          <li><a class="menu-link" href="contato.html">Contato</a></li>
+        </ul>
+      </nav>
+
+      <div class="acoes-cabecalho">
+        <button class="botao-icone" id="botao-tema" type="button" onclick="alternarTema()" aria-label="Alternar tema claro/escuro">🌙</button>
+        <button class="botao-icone botao-menu" id="botao-menu" type="button" onclick="alternarMenu()" aria-label="Abrir menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="secao" aria-labelledby="titulo-contato">
+      <div class="container">
+        <h1 class="titulo-secao" id="titulo-contato">Contato</h1>
+        <p class="subtitulo-secao">Quer comentar algo ou só dar um oi? Me deixa um recado.</p>
+
+        <div class="contato-grade">
+          <aside class="contato-info revelar">
+            <address>
+              <p class="contato-item">
+                <span class="contato-item-icone" aria-hidden="true">✉️</span>
+                <a href="mailto:otavio.pocas@edu.unifil.br">otavio.pocas@edu.unifil.br</a>
+              </p>
+              <p class="contato-item">
+                <span class="contato-item-icone" aria-hidden="true">💼</span>
+                <a href="https://www.linkedin.com/in/ot%C3%A1vio-po%C3%A7as-8a777a367/" target="_blank" rel="noopener noreferrer">Meu LinkedIn</a>
+              </p>
+              <p class="contato-item">
+                <span class="contato-item-icone" aria-hidden="true">💻</span>
+                <a href="https://github.com/otaviopocas-stack" target="_blank" rel="noopener noreferrer">Meu GitHub</a>
+              </p>
+            </address>
+          </aside>
+
+          <form class="cartao formulario revelar" id="form-contato" action="#" method="post" autocomplete="on"
+                novalidate onsubmit="enviarFormulario(event)">
+            <fieldset>
+              <legend>Deixe seu recado</legend>
+
+              <div class="campo">
+                <label for="nome">Nome</label>
+                <input type="text" id="nome" name="nome" placeholder="Seu nome" required minlength="3" maxlength="60">
+                <small class="mensagem-erro" id="erro-nome"></small>
+              </div>
+
+              <div class="campo">
+                <label for="email">E-mail</label>
+                <input type="email" id="email" name="email" placeholder="voce@email.com" required>
+                <small class="mensagem-erro" id="erro-email"></small>
+              </div>
+
+              <div class="campo">
+                <label for="hobby">Qual desses você também curte?</label>
+                <select id="hobby" name="hobby" onchange="mostrarComentarioHobby()">
+                  <option value="">Escolha (opcional)</option>
+                  <option value="basquete">Basquete</option>
+                  <option value="efootball">eFootball</option>
+                  <option value="tecnologia">Tecnologia</option>
+                  <option value="nenhum">Nenhum desses</option>
+                </select>
+                <small class="dica-assunto" id="comentario-hobby"></small>
+              </div>
+
+              <div class="campo">
+                <label for="mensagem">Recado</label>
+                <textarea id="mensagem" name="mensagem" required minlength="5" maxlength="300"
+                          placeholder="Escreva seu recado..." oninput="contarCaracteres()"></textarea>
+                <p class="contador-caracteres"><span id="contador">0</span>/300</p>
+                <small class="mensagem-erro" id="erro-mensagem"></small>
+              </div>
+
+              <div class="botoes-formulario">
+                <button class="botao botao-primario" type="submit">Enviar recado</button>
+                <input class="botao botao-secundario" type="reset" value="Limpar" onclick="limparFormulario()">
+              </div>
+              <p class="alerta-sucesso" id="alerta-sucesso" role="status"></p>
+            </fieldset>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="container">
+      <div class="rodape-conteudo">
+        <a class="logo" href="index.html">Otávio<span>.</span></a>
+
+        <nav class="rodape-navegacao" aria-label="Menu do rodapé">
+          <ul>
+            <li><a href="index.html">Início</a></li>
+            <li><a href="sobre.html">Sobre mim</a></li>
+            <li><a href="hobbies.html">Hobbies</a></li>
+            <li><a href="contato.html">Contato</a></li>
+          </ul>
+        </nav>
+
+        <ul class="redes-sociais">
+          <li><a class="rede-link" href="https://www.linkedin.com/in/ot%C3%A1vio-po%C3%A7as-8a777a367/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a></li>
+          <li><a class="rede-link" href="https://github.com/otaviopocas-stack" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.6.2 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg></a></li>
+          <li><a class="rede-link" href="mailto:otavio.pocas@edu.unifil.br" aria-label="Gmail" title="Gmail"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.2-8 5-8-5V6l8 5 8-5v2.2z"/></svg></a></li>
+        </ul>
+      </div>
+
+      <hr class="rodape-linha">
+
+      <p class="rodape-direitos">
+        &copy; <span id="ano-atual"></span> Otávio da Silva Poças. Feito com HTML, CSS e JavaScript.
+      </p>
+    </div>
+  </footer>
+
+  <button class="botao-topo" id="botao-topo" type="button" onclick="voltarAoTopo()" aria-label="Voltar ao topo">↑</button>
+
+  <script src="script.js"></script>
+</body>
+</html>
