@@ -1,10 +1,11 @@
 const paginasDoSite = ["index.html", "sobre.html", "hobbies.html", "contato.html"];
 
-const frasesDigitacao = [
-  "Jogador de basquete 🏀",
-  "Top 43 global no eFootball 🎮",
-  "2º lugar no Solveathon 🥈",
-  "Aprendendo HTML, CSS e JS 💻"
+const curiosidades = [
+  "Já venci o então top 1 do eFootball por 6 a 2.",
+  "Jogo basquete pelo time do colégio, com a camisa 11.",
+  "Fiquei em 2º lugar entre 12 equipes no Solveathon.",
+  "Na 1ª divisão do eFootball, perdi só 2 de 68 partidas.",
+  "Este site foi feito só com HTML, CSS e JavaScript."
 ];
 
 let estatisticasEfootball = {
@@ -17,9 +18,7 @@ let estatisticasEfootball = {
   }
 };
 
-let indiceFrase = 0;
-let indiceLetra = 0;
-let estaApagando = false;
+let indiceCuriosidade = 0;
 
 function definirAnoAtual() {
   let spanAno = document.getElementById("ano-atual");
@@ -172,58 +171,34 @@ function mostrarSaudacao() {
   saudacao.dataset.original = saudacao.textContent;
 }
 
+function sortearCuriosidade() {
+  let novoIndice;
+
+  do {
+    novoIndice = Math.floor(Math.random() * curiosidades.length);
+  } while (novoIndice === indiceCuriosidade);
+
+  return novoIndice;
+}
+
+function mostrarOutraCuriosidade() {
+  let texto = document.getElementById("texto-curiosidade");
+  if (texto === null) return;
+
+  indiceCuriosidade = sortearCuriosidade();
+  texto.textContent = curiosidades[indiceCuriosidade];
+}
+
 function mostrarLegendaFoto() {
   let saudacao = document.getElementById("saudacao");
   saudacao.textContent = "Esse sou eu em quadra 🏀";
-  saudacao.style.color = "var(--cor-secundaria)";
+  saudacao.style.color = "var(--cor-primaria)";
 }
 
 function esconderLegendaFoto() {
   let saudacao = document.getElementById("saudacao");
   saudacao.textContent = saudacao.dataset.original;
   saudacao.style.color = "";
-}
-
-function sortearProximaFrase() {
-  let novoIndice;
-
-  do {
-    novoIndice = Math.floor(Math.random() * frasesDigitacao.length);
-  } while (novoIndice === indiceFrase);
-
-  return novoIndice;
-}
-
-function digitarTexto() {
-  let elementoTexto = document.getElementById("texto-digitado");
-  let fraseAtual = frasesDigitacao[indiceFrase];
-  let velocidade = 100;
-
-  if (estaApagando) {
-    indiceLetra--;
-    velocidade = 50;
-  } else {
-    indiceLetra++;
-  }
-
-  elementoTexto.textContent = fraseAtual.substring(0, indiceLetra);
-
-  if (!estaApagando && indiceLetra === fraseAtual.length) {
-    estaApagando = true;
-    velocidade = 1500;
-  } else if (estaApagando && indiceLetra === 0) {
-    estaApagando = false;
-    indiceFrase = sortearProximaFrase();
-    velocidade = 400;
-  }
-
-  setTimeout(digitarTexto, velocidade);
-}
-
-function iniciarEfeitoDigitacao() {
-  if (document.getElementById("texto-digitado") !== null) {
-    digitarTexto();
-  }
 }
 
 function calcularPorcentagem(quantidade, total) {
@@ -467,7 +442,6 @@ function iniciarPagina() {
   configurarBotaoTopo();
 
   mostrarSaudacao();
-  iniciarEfeitoDigitacao();
   mostrarEstatisticasEfootball();
 
   configurarRevelacaoAoRolar();

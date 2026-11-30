@@ -9,7 +9,7 @@
   <link rel="shortcut icon" href="perfil.jpg" type="image/jpeg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body onload="iniciarPagina()">
@@ -37,15 +37,16 @@
     <section class="hero" aria-labelledby="titulo-hero">
       <div class="container">
         <div class="hero-texto">
-          <p class="hero-saudacao" id="saudacao">Olá, seja bem-vindo 👋</p>
-          <h1 class="hero-titulo" id="titulo-hero">Oi, eu sou o <span class="texto-destaque">Otávio</span></h1>
-          <p class="hero-digitacao">
-            <span id="texto-digitado"></span><span class="cursor" aria-hidden="true">&nbsp;</span>
-          </p>
+          <p class="hero-saudacao" id="saudacao">Olá, seja bem-vindo</p>
+          <h1 class="hero-titulo" id="titulo-hero">Otávio<br>Poças<span>.</span></h1>
           <p class="hero-descricao">
-            Este é o meu cantinho na internet. Aqui eu conto um pouco sobre mim e sobre o que eu
-            mais curto: <strong>basquete</strong>, <strong>eFootball</strong> e <strong>tecnologia</strong>,
-            com fotos, vídeo e algumas <em>conquistas</em>.
+            Jogo <strong>basquete</strong>, já fui <strong>top 43 do mundo no eFootball</strong> e fiquei em
+            <strong>2º lugar num hackathon</strong>. Este site é sobre essas coisas que eu <em>curto</em>.
+          </p>
+          <p class="curiosidade">
+            <span class="curiosidade-rotulo">Curiosidade:</span>
+            <span id="texto-curiosidade">Já venci o então top 1 do eFootball por 6 a 2.</span>
+            <button class="curiosidade-botao" type="button" onclick="mostrarOutraCuriosidade()">outra ↻</button>
           </p>
           <div class="hero-botoes">
             <a class="botao botao-primario" href="hobbies.html">Ver meus hobbies</a>
@@ -59,8 +60,9 @@
         </div>
 
         <figure class="foto-perfil">
-          <img src="perfil.jpg" alt="Foto de perfil de Otávio jogando basquete" width="300" height="300"
+          <img src="perfil.jpg" alt="Foto de perfil de Otávio jogando basquete" width="400" height="500"
                onmouseover="mostrarLegendaFoto()" onmouseout="esconderLegendaFoto()">
+          <figcaption>Nº 11 · em quadra</figcaption>
         </figure>
       </div>
     </section>
@@ -71,16 +73,16 @@
         <p class="subtitulo-secao">Três números de que eu me orgulho.</p>
 
         <div class="estatisticas">
-          <article class="cartao estatistica revelar">
-            <p class="estatistica-numero texto-destaque" data-contador="43" data-prefixo="#">0</p>
+          <article class="estatistica revelar">
+            <p class="estatistica-numero" data-contador="43" data-prefixo="#">0</p>
             <p class="estatistica-legenda">no ranking global do eFootball</p>
           </article>
-          <article class="cartao estatistica revelar">
-            <p class="estatistica-numero texto-destaque" data-contador="2" data-sufixo="º">0</p>
+          <article class="estatistica revelar">
+            <p class="estatistica-numero" data-contador="2" data-sufixo="º">0</p>
             <p class="estatistica-legenda">lugar no Solveathon SESCAP-LDR 2026</p>
           </article>
-          <article class="cartao estatistica revelar">
-            <p class="estatistica-numero texto-destaque" data-contador="88" data-sufixo="%">0</p>
+          <article class="estatistica revelar">
+            <p class="estatistica-numero" data-contador="88" data-sufixo="%">0</p>
             <p class="estatistica-legenda">de vitórias na 1ª divisão do eFootball</p>
           </article>
         </div>
@@ -89,7 +91,7 @@
 
     <section class="secao" aria-labelledby="titulo-chamada">
       <div class="container">
-        <article class="cartao chamada revelar">
+        <article class="chamada revelar">
           <h2 class="titulo-secao" id="titulo-chamada">Quer ver os lances?</h2>
           <p class="subtitulo-secao">Tem fotos, vídeos de basquete e o print do eFootball na galeria. Depois, se quiser, me deixa um recado!</p>
           <a class="botao botao-primario" href="sobre.html#titulo-galeria">Ver a galeria</a>
